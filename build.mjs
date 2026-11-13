@@ -13,10 +13,10 @@ const LANG_FILE = path.join(DATA_DIR, 'languages.json');
 const TEMPLATE_FILE = path.join(__dirname, 'index.template.html');
 const OUTPUT_FILE = path.join(__dirname, 'index.html');
 
-// Helper to escape HTML where needed
+// Helpers
 function escapeHtml(str) {
   if (!str) return '';
-  return str
+  return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -24,10 +24,34 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-// 1. Load Projects
+// Content is prose, not markup: strip any tags so it can live in the dictionary.
+function plainText(str) {
+  if (!str) return '';
+  return String(str).replace(/<[^>]+>/g, '').trim();
+}
+
+function lowerFirst(str) {
+  if (!str) return '';
+  return str.charAt(0).toLowerCase() + str.slice(1);
+}
+
+// "github.com/DaviMGDev/RouteHub" — the window bar shows where the shot comes from.
+function urlBar(project) {
+  const url = project.links?.github || project.links?.demo || '';
+  return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+}
+
+function splitTitle(title) {
+  const at = title.indexOf(' — ');
+  if (at === -1) return [title, ''];
+  return [title.slice(0, at), title.slice(at + 3)];
+}
+
+// 1. Load Projects (no folder = no projects; the section disappears)
 function loadProjects() {
-  const files = fs.readdirSync(PROJECTS_DIR).filter(f => f.endsWith('.json'));
-  const projects = files.map(file => {
+  if (!fs.existsSync(PROJECTS_DIR)) return [];
+  const files = fs.readdirSync(PROJECTS_DIR).filter((f) => f.endsWith('.json'));
+  const projects = files.map((file) => {
     const raw = fs.readFileSync(path.join(PROJECTS_DIR, file), 'utf8');
     return JSON.parse(raw);
   });
@@ -37,124 +61,195 @@ function loadProjects() {
 
 // 2. Load Stack
 function loadStack() {
-  const raw = fs.readFileSync(STACK_FILE, 'utf8');
-  return JSON.parse(raw);
+  return JSON.parse(fs.readFileSync(STACK_FILE, 'utf8'));
 }
 
 // 3. Load Languages
 function loadLanguages() {
-  const raw = fs.readFileSync(LANG_FILE, 'utf8');
-  return JSON.parse(raw);
+  return JSON.parse(fs.readFileSync(LANG_FILE, 'utf8'));
 }
 
-// Render HTML for Projects
+// 4. Render the project cards
+const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+
+function linksHtml(project) {
+  const links = [];
+  if (project.links?.demo) {
+    links.push(
+      `                <a class="project-link" href="${project.links.demo}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.live">Live</span>
+                  ${ARROW}
+                </a>`
+    );
+  }
+  if (project.links?.github) {
+    const muted = project.links.demo ? ' is-muted' : '';
+    links.push(
+      `                <a class="project-link${muted}" href="${project.links.github}" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.source">Source</span>
+                  ${ARROW}
+                </a>`
+    );
+  }
+  return links.join('\n');
+}
+
+function bodyHtml(project) {
+  const [name, rest] = splitTitle(project.title.en);
+  const stackLine = (project.badges || []).map((b) => escapeHtml(b.name)).join(' · ');
+  const shot = project.screenshots?.[0] || {};
+
+  return `              <div class="project-body">
+                <h3 class="project-title" id="p-${project.id}">${escapeHtml(name)}${rest ? '<span class="sep"> — </span>' : ''}${rest ? `<span data-i18n="p.${project.id}.title">${escapeHtml(lowerFirst(rest))}</span>` : ''}</h3>
+                <p class="project-stack">${stackLine}</p>
+                <p class="project-desc" data-i18n="p.${project.id}.desc">${escapeHtml(plainText(project.description.en))}</p>
+                <div class="project-links">
+${linksHtml(project)}
+                </div>
+              </div>`;
+}
+
+function winBar(project, tag) {
+  const tagHtml = tag
+    ? `\n              <span class="win-tag" data-i18n="projects.${tag}">${tag === 'live' ? 'Live' : 'Featured'}</span>`
+    : '';
+  return `            <div class="win-bar">
+              <span class="win-path">
+                <svg aria-hidden="true"><use href="#i-repo"/></svg>
+                ${escapeHtml(urlBar(project))}
+              </span>${tagHtml}
+            </div>`;
+}
+
+function shotImg(project) {
+  const shot = project.screenshots?.[0] || {};
+  const alt = escapeHtml(shot.alt || project.title.en);
+  const src = escapeHtml(shot.src || '');
+  return `<img class="project-shot" src="${src}" alt="${alt}" width="${shot.width || 1200}" height="${shot.height || 675}" loading="lazy">`;
+}
+
+function featuredHtml(project) {
+  return `        <article class="project featured" aria-labelledby="p-${project.id}">
+${winBar(project, 'featured')}
+          <div class="featured-inner">
+            ${shotImg(project)}
+${bodyHtml(project)}
+          </div>
+        </article>`;
+}
+
+function cardHtml(project) {
+  return `        <article class="project" aria-labelledby="p-${project.id}">
+${winBar(project, '')}
+          ${shotImg(project)}
+${bodyHtml(project)}
+        </article>`;
+}
+
+function wideHtml(project) {
+  return `        <article class="project wide" aria-labelledby="p-${project.id}">
+${winBar(project, project.links?.demo ? 'live' : '')}
+          <div class="wide-inner">
+${bodyHtml(project)}
+            ${shotImg(project)}
+          </div>
+        </article>`;
+}
+
+// First project is the featured one; the rest pair up, and a lone
+// leftover gets a wide card so the grid never ends on a hole.
 function renderProjectsHtml(projects) {
-  return projects.map(p => {
-    const featuredClass = p.featured ? ' featured' : '';
-    const ariaLabel = p.featured ? `${p.title.en} — Featured project` : `${p.title.en} project`;
-    const screenshot = p.screenshots && p.screenshots[0] ? p.screenshots[0] : { src: '', alt: '' };
-    
-    // Badges HTML
-    const badgesHtml = (p.badges || []).map(b => {
-      const primaryClass = b.primary ? ' primary' : '';
-      return `                <span class="badge${primaryClass}">${escapeHtml(b.name)}</span>`;
-    }).join('\n');
+  if (projects.length === 0) return '';
 
-    // Actions HTML
-    const linkIcon = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg>`;
-    const liveIcon = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-width="1.5"/><path d="M8 2v4M8 10v4M2 8h4M10 8h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>`;
+  const [first, ...rest] = projects;
+  const cards = [featuredHtml(first)];
 
-    const actionLinks = [];
-    if (p.links?.demo) {
-      actionLinks.push(`                <a href="${p.links.demo}" target="_blank" rel="noopener noreferrer" class="link link-external">\n                  ${liveIcon} <span data-i18n="projects.${p.id}.live">Live Demo</span> ${linkIcon}\n                </a>`);
+  for (let i = 0; i < rest.length; i += 2) {
+    const pair = rest.slice(i, i + 2);
+    if (pair.length === 2) {
+      cards.push(cardHtml(pair[0]), cardHtml(pair[1]));
+    } else {
+      cards.push(wideHtml(pair[0]));
     }
-    if (p.links?.github) {
-      actionLinks.push(`                <a href="${p.links.github}" target="_blank" rel="noopener noreferrer" class="link link-external">\n                  <span data-i18n="projects.${p.id}.link">View on GitHub</span> ${linkIcon}\n                </a>`);
-    }
-    const actionsHtml = actionLinks.join('\n');
+  }
 
-    return `            <!-- ${p.id} -->
-            <article class="card${featuredClass}" aria-label="${escapeHtml(ariaLabel)}">
-              <img class="card-thumb" src="${screenshot.src}" alt="${escapeHtml(screenshot.alt || p.title.en)}" width="${screenshot.width || 800}" height="${screenshot.height || 500}" loading="lazy">
-              <div class="card-body">
-              <h3 class="headline-pixel card-title" data-i18n="projects.${p.id}.title">${p.title.en}</h3>
-              <p class="card-subtitle">
-                <span class="code-pixel text-secondary" data-i18n="projects.${p.id}.subtitle">
-                  ${p.subtitle.en}
-                </span>
-              </p>
-              <p class="card-text" data-i18n="projects.${p.id}.desc">
-                ${p.description.en}
-              </p>
-              <div class="row collapse gap-sm badge-row">
-${badgesHtml}
-              </div>
-              <div class="card-actions">
-${actionsHtml}
-              </div>
-              </div>
-            </article>`;
-  }).join('\n\n');
+  return cards.join('\n\n');
 }
 
-// Render HTML for Tech Stack Carousel
+// 5. Render the stack as a terminal readout
+function stackKey(cat) {
+  return cat.category.en.toLowerCase();
+}
+
+function stackValue(cat) {
+  return cat.value.en.replace(/,\s*/g, ' · ');
+}
+
 function renderStackHtml(stack) {
-  return stack.map(cat => {
-    return `              <div class="carousel-item"><span class="carousel-cat" data-i18n="stack.${cat.id}">${escapeHtml(cat.category.en)}</span><span class="carousel-tech" data-i18n="stack.${cat.id}_val">${escapeHtml(cat.value.en)}</span></div>`;
-  }).join('\n');
+  return stack
+    .map(
+      (cat) => `        <div class="stack-row">
+          <span class="stack-key" data-i18n="stack.${cat.id}">${escapeHtml(stackKey(cat))}</span>
+          <span class="stack-val" data-i18n="stack.${cat.id}_val">${escapeHtml(stackValue(cat))}</span>
+        </div>`
+    )
+    .join('\n');
 }
 
-// Render HTML for Languages & Strengths
+// 6. Render languages and strengths
 function renderLanguagesHtml(langData) {
-  const spokenHtml = langData.spoken.map(s => {
-    return `            <span class="badge" data-i18n="lang.${s.id}">${escapeHtml(s.badge.en)}</span>`;
-  }).join('\n');
+  const spokenHtml = langData.spoken
+    .map(
+      (s) => `            <div class="lang-row">
+              <dt data-i18n="lang.${s.id}.name">${escapeHtml(s.name.en)}</dt>
+              <dd data-i18n="lang.${s.id}.level">${escapeHtml(lowerFirst(s.level.en))}</dd>
+            </div>`
+    )
+    .join('\n');
 
-  const strengthsHtml = langData.strengths.map(st => {
-    return `            <li data-i18n="lang.${st.id}">${st.en}</li>`;
-  }).join('\n');
+  const strengthsHtml = langData.strengths
+    .map(
+      (st) => `          <div class="strength" data-i18n="lang.${st.id}">${escapeHtml(st.en)}</div>`
+    )
+    .join('\n');
 
   return { spokenHtml, strengthsHtml };
 }
 
-// Extract translations map for projects, stack, languages
+// 7. Translations for everything that comes from data/
 function buildTranslationsMap(projects, stack, langData) {
   const en = {};
   const pt = {};
 
-  // Projects
+  if (projects.length > 0) {
+    en['projects.meta'] = `${projects.length} projects · every repository linked`;
+    pt['projects.meta'] = `${projects.length} projetos · todos com repositório`;
+  }
+
   for (const p of projects) {
-    en[`projects.${p.id}.title`] = p.title.en;
-    pt[`projects.${p.id}.title`] = p.title.pt;
-
-    en[`projects.${p.id}.subtitle`] = p.subtitle.en;
-    pt[`projects.${p.id}.subtitle`] = p.subtitle.pt;
-
-    en[`projects.${p.id}.desc`] = p.description.en;
-    pt[`projects.${p.id}.desc`] = p.description.pt;
-
-    en[`projects.${p.id}.link`] = 'View on GitHub';
-    pt[`projects.${p.id}.link`] = 'Ver no GitHub';
-
-    if (p.links?.demo) {
-      en[`projects.${p.id}.live`] = 'Live Demo';
-      pt[`projects.${p.id}.live`] = 'Demo ao Vivo';
-    }
+    const [, restEn] = splitTitle(p.title.en);
+    const [, restPt] = splitTitle(p.title.pt);
+    en[`p.${p.id}.title`] = lowerFirst(restEn);
+    pt[`p.${p.id}.title`] = lowerFirst(restPt);
+    en[`p.${p.id}.desc`] = plainText(p.description.en);
+    pt[`p.${p.id}.desc`] = plainText(p.description.pt);
   }
 
-  // Stack
+  en['stack.meta'] = `${stack.length} categories`;
+  pt['stack.meta'] = `${stack.length} categorias`;
+
   for (const cat of stack) {
-    en[`stack.${cat.id}`] = cat.category.en;
-    pt[`stack.${cat.id}`] = cat.category.pt;
-
-    en[`stack.${cat.id}_val`] = cat.value.en;
-    pt[`stack.${cat.id}_val`] = cat.value.pt;
+    en[`stack.${cat.id}`] = stackKey(cat);
+    pt[`stack.${cat.id}`] = cat.category.pt.toLowerCase();
+    en[`stack.${cat.id}_val`] = stackValue(cat);
+    pt[`stack.${cat.id}_val`] = cat.value.pt.replace(/,\s*/g, ' · ');
   }
 
-  // Languages & Strengths
   for (const s of langData.spoken) {
-    en[`lang.${s.id}`] = s.badge.en;
-    pt[`lang.${s.id}`] = s.badge.pt;
+    en[`lang.${s.id}.name`] = s.name.en;
+    pt[`lang.${s.id}.name`] = s.name.pt;
+    en[`lang.${s.id}.level`] = lowerFirst(s.level.en);
+    pt[`lang.${s.id}.level`] = lowerFirst(s.level.pt);
   }
   for (const st of langData.strengths) {
     en[`lang.${st.id}`] = st.en;
@@ -166,29 +261,27 @@ function buildTranslationsMap(projects, stack, langData) {
 
 function formatTranslations(obj) {
   return Object.entries(obj)
-    .map(([k, v]) => `          ${JSON.stringify(k)}: ${JSON.stringify(v)},`)
+    .map(([k, v]) => `      ${JSON.stringify(k)}: ${JSON.stringify(v)},`)
     .join('\n');
 }
 
 export function build() {
-  console.log('Reading data files...');
   const projects = loadProjects();
   const stack = loadStack();
   const langData = loadLanguages();
 
-  console.log(`Loaded ${projects.length} projects, ${stack.length} stack categories, ${langData.spoken.length} spoken languages, ${langData.strengths.length} strengths.`);
-
-  const projectsHtml = renderProjectsHtml(projects);
-  const stackHtml = renderStackHtml(stack);
-  const { spokenHtml, strengthsHtml } = renderLanguagesHtml(langData);
-  const translations = buildTranslationsMap(projects, stack, langData);
-
   return {
-    projectsHtml,
-    stackHtml,
-    spokenHtml,
-    strengthsHtml,
-    translations,
+    projectsHtml: renderProjectsHtml(projects),
+    stackHtml: renderStackHtml(stack),
+    spokenHtml: renderLanguagesHtml(langData).spokenHtml,
+    strengthsHtml: renderLanguagesHtml(langData).strengthsHtml,
+    translations: buildTranslationsMap(projects, stack, langData),
+    counts: {
+      projects: projects.length,
+      stack: stack.length,
+      spoken: langData.spoken.length,
+      strengths: langData.strengths.length,
+    },
   };
 }
 
@@ -200,7 +293,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
 
   const template = fs.readFileSync(TEMPLATE_FILE, 'utf8');
-  const { projectsHtml, stackHtml, spokenHtml, strengthsHtml, translations } = build();
+  const { projectsHtml, stackHtml, spokenHtml, strengthsHtml, translations, counts } = build();
+
+  console.log(
+    `Data: ${counts.projects} projects, ${counts.stack} stack categories, ` +
+      `${counts.spoken} spoken languages, ${counts.strengths} strengths.`
+  );
 
   let output = template;
   output = output.replace('<!-- SLOT:PROJECTS -->', projectsHtml);
@@ -210,6 +308,60 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   output = output.replace('/* SLOT:CONTENT_TRANSLATIONS_EN */', formatTranslations(translations.en));
   output = output.replace('/* SLOT:CONTENT_TRANSLATIONS_PT */', formatTranslations(translations.pt));
 
+  const leftovers = [
+    '<!-- SLOT:PROJECTS -->',
+    '<!-- SLOT:STACK -->',
+    '<!-- SLOT:LANGUAGES_SPOKEN -->',
+    '<!-- SLOT:LANGUAGES_STRENGTHS -->',
+    '/* SLOT:CONTENT_TRANSLATIONS_EN */',
+    '/* SLOT:CONTENT_TRANSLATIONS_PT */',
+  ].filter((slot) => output.includes(slot));
+
+  if (leftovers.length) {
+    console.error(`Error: unfilled slots in template: ${leftovers.join(', ')}`);
+    process.exit(1);
+  }
+
+  // No projects yet: drop the section and its navigation link entirely.
+  if (counts.projects === 0) {
+    output = output.replace(
+      /  <!-- =+ PROJECTS =+ -->\n  <!-- BUILD:PROJECTS:BEGIN -->[\s\S]*?  <!-- BUILD:PROJECTS:END -->\n\n/,
+      ''
+    );
+    output = output.replace(
+      /[ \t]*<!-- BUILD:PROJECTS-NAV:BEGIN -->\n[\s\S]*?<!-- BUILD:PROJECTS-NAV:END -->\n/g,
+      ''
+    );
+    output = output.replace(
+      /[ \t]*<!-- BUILD:PROJECTS-CTA:BEGIN -->\n[\s\S]*?<!-- BUILD:PROJECTS-CTA:END -->\n/g,
+      ''
+    );
+    output = output.replace(/[ \t]*<!-- BUILD:NO-PROJECTS-CTA:BEGIN -->\n/g, '');
+    output = output.replace(/[ \t]*<!-- BUILD:NO-PROJECTS-CTA:END -->\n/g, '');
+  } else {
+    output = output.replace(
+      /[ \t]*<!-- BUILD:NO-PROJECTS-CTA:BEGIN -->\n[\s\S]*?<!-- BUILD:NO-PROJECTS-CTA:END -->\n/g,
+      ''
+    );
+  }
+
+  // Fail the build if the generated script does not parse (a missing comma
+  // in the injected dictionary has broken the page before).
+  const script = output.match(/<script>([\s\S]*?)<\/script>/);
+  if (script) {
+    try {
+      new Function(script[1]);
+    } catch (error) {
+      console.error(`Error: generated script does not parse — ${error.message}`);
+      process.exit(1);
+    }
+  }
+
+  if (output.includes('BUILD:')) {
+    console.error('Error: build markers left unresolved.');
+    process.exit(1);
+  }
+
   fs.writeFileSync(OUTPUT_FILE, output, 'utf8');
-  console.log(`Generated ${OUTPUT_FILE} successfully!`);
+  console.log(`Generated ${OUTPUT_FILE} (${(output.length / 1024).toFixed(1)} kB)`);
 }

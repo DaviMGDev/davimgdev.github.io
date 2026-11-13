@@ -1,121 +1,138 @@
-# Davi Macêdo Gomes — portfolio homepage (single-screen site)
-# Widget source: index.html (authored in index.is); visual specs left to DESIGN.md
-# Icon-only controls are labeled by their aria-label
-# Decorative pixel-art, ribbons, and cursor blink come from DESIGN.md, not the DOM
+# Davi Macêdo Gomes — portfolio homepage (single page)
+# Source: index.template.html + data/*.json, built to index.html by build.mjs
+# Visual specs live in DESIGN.md; icon-only controls are labeled by their aria-label
+# Section numbers (01, 02, …) are CSS counters — they renumber themselves when a section is absent
+# The Projects section and its nav link are emitted only when data/projects/*.json has entries
 
-[Skip to main content](link #main-content)
+[Skip to content](link #main)
 (nav)
-  [DMG](link #identity) [Home](link #identity) [About](link #about) [Projects](link #projects) [Stack](link #tech-stack) [Contact](link #contact)
-  [EN / PT](button) [Toggle theme](button icon=sun-moon-auto)
-# hamburger and fullscreen menu — mobile only
-[Toggle menu](button icon=hamburger)
-(overlay)
-  [Close menu](button icon=x)
-  [Home](link #identity) [About](link #about) [Projects](link #projects) [Stack](link #tech-stack) [Contact](link #contact)
-  [EN / PT](button) [Toggle theme](button icon=sun-moon-auto)
+  [DMG — Davi Macêdo Gomes](link #identity)
+  [About](link #about) [Projects](link #projects) [Stack](link #stack) [Contact](link #contact)
+  [EN / PT](button-group)
+  [Theme: dark / light / auto](button icon=moon)
+  [Get in touch](link:primary)
+  [Open menu](button icon=menu)   # mobile only
 
-(hero)
-  # decorative, aria-hidden
-  (image hero-pixel-art)
-  Davi Macêdo Gomes
-  [Full-Stack Developer + AI Engineer](badge) [Remote / Feira de Santana, BA, Brasil](text)
-  [Email](link mailto:dev.davi.macedo.gomes@gmail.com) [GitHub](link https://github.com/DaviMGDev) [LinkedIn](link https://linkedin.com/in/dav1-maced0-g0mes-dev) [Get in touch](button:primary)
+(overlay menu)   # mobile only, fixed below the nav
+  [About](link #about) [Projects](link #projects) [Stack](link #stack) [Contact](link #contact)
+  [EN / PT](button-group) [Theme: dark / light / auto](button icon=moon)
 
-(divider)
-
-(section)
-  About Me
-  [Davi Macêdo Gomes pixel art portrait — 8-bit style avatar](image davi_pixel_avatar.png)
-  Full-stack developer and AI engineer passionate about building practical tools that bridge the gap between complex systems and real-world usability. Currently pursuing Computer Engineering at UEFS while freelancing — delivering web applications and AI-powered automation. I thrive at the intersection of backend engineering, CLI tooling, and LLM-based agent systems, always looking to simplify developer experience and automate the tedious.
-
-(divider)
-
-(section)
-  Tech Stack
-  (carousel)
-    [Languages](text) [Python, Go, JS/TS, HTML, CSS, Shell](text)
-    [Frontend](text) [React, HTMX, Vite, Tailwind CSS](text)
-    [Backend](text) [FastAPI, Gin, Go std lib, Django](text)
-    [Databases](text) [PostgreSQL, MySQL, SQLite](text)
-    [AI / LLM](text) [LangChain, OpenAI API, agents](text)
-    [DevOps](text) [Docker, Git, CI/CD, Linux, Bash](text)
-    [Testing](text) [Gherkin (BDD), MSW, Go tests](text)
-    [Editor](text) [Neovim, VS Code, pi](text)
+(hero #identity)   # full viewport height, asymmetric split, content centered
+  (column: copy)
+    ~ $ whoami   # prompt, decorative text
+    Davi Macêdo Gomes   # display, one block cursor after the name
+    Full-stack developer and AI engineer. I build web applications, CLI tools and LLM agents from Feira de Santana, Bahia.
+    [Get in touch](button:primary) [Read the projects](link:ghost #projects — replaced by [See the stack](#stack) when there are no projects)
+    (status line) Remote or hybrid / Open to freelance contracts, internships and full-time roles
+  (figure: portrait)
+    [Davi Macêdo Gomes pixel art portrait](image davi_pixel_avatar.png)
+    (caption) Pixel portrait · 1024 × 1024
 
 (divider)
 
-(section)
-  Projects
-  (card:featured)
-    # ★ FEATURED ribbon at top-right corner (design system)
-    [RouteHub project screenshot](image assets/routehub_screenshot.webp)
-    RouteHub — Bus Transportation Platform
-    Full-Stack · React · FastAPI · PostgreSQL · Docker · JWT · Spec-Driven
-    Digital platform for managing, scheduling, and monitoring institutional bus transportation. Serves students, staff, drivers, and administrators with auth, trip booking, check-in, PDF reports, and notifications. Built spec-first with specs/ defining every story and edge case.
-    [React](badge) [FastAPI](badge) [PostgreSQL](badge) [Docker](badge) [JWT](badge) [Spec-Driven](badge:primary)
-    [View on GitHub](link:external https://github.com/DaviMGDev/RouteHub)
-  (card)
-    [my-agent project screenshot](image assets/myagent_screenshot.webp)
-    my-agent — LLM Agent Framework
-    Go · LLM · Tool-Calling · Streaming · Mock Implementation
-    Go-based LLM agent framework with a provider-agnostic interface, tool-calling agent loop, and MockLLM for testing without API keys. Supports streaming via iterator pattern, with CI pipeline via GitHub Actions.
-    [Go](badge) [Tool-Calling](badge) [Streaming](badge)
-    [View on GitHub](link:external https://github.com/DaviMGDev/my-agent)
-  (card)
-    [unipm project screenshot](image assets/unipm_screenshot.webp)
-    unipm — Universal Package Manager
-    Go · CLI · Cross-Platform · Distrobox
-    Meta package manager unifying apt, npm, pip, flatpak, brew, pacman, and Distrobox under one CLI. Interactive source selection when packages exist in multiple ecosystems. Gherkin-based BDD test suite.
-    [Go](badge) [CLI](badge)
-    [View on GitHub](link:external https://github.com/DaviMGDev/unipm)
-  (card)
-    [denteclean project screenshot](image assets/denteclean_screenshot.webp)
-    denteclean — Dental Clinic Landing Page
-    HTML5 · CSS3 · Vanilla JS · Responsive · No Frameworks
-    Static single-page site for a fictional premium dental clinic. Zero frameworks, zero build steps — pure HTML/CSS/JS with full responsive design across desktop, tablet, and mobile. Deployed via GitHub Pages.
-    [HTML5](badge) [CSS3](badge) [Vanilla JS](badge) [Responsive](badge:primary)
-    [Live Demo](link:external https://davimgdev.github.io/denteclean/) [View on GitHub](link:external https://github.com/DaviMGDev/denteclean)
+(section #about)
+  01 About
+  (grid: prose + facts)
+    (column: prose)
+      I study Computer Engineering at UEFS and work freelance: web applications, CLI tooling and LLM-based agent systems.
+      Most of my work starts in the terminal. I care about the parts that are hard to fake — error handling, edge cases, and what it feels like to run a tool someone else wrote.
+    (definition list: facts)
+      Base — Feira de Santana, Bahia, Brasil
+      Focus — Backend, developer tooling, LLM agents
+      Tools — Debian, Neovim, Go, Python
 
 (divider)
 
-(section)
-  Education
-  B.Sc. Computer Engineering (2023 – 2029) — UEFS, Bahia, Brasil
-  [IoT Certificate](badge) [Programming Marathon Participant](badge)
+(section #stack)
+  02 Stack
+  (meta) 8 categories   # generated from data/stack.json
+  ~ $ cat stack.txt
+  (key/value rows, generated from data/stack.json)
+    languages — Python · Go · JS/TS · HTML · CSS · Shell
+    frontend — React · HTMX · Vite · Tailwind CSS
+    backend — FastAPI · Gin · Go std lib · Django
+    databases — PostgreSQL · MySQL · SQLite
+    ai / llm — LangChain · OpenAI API · agents
+    devops — Docker · Git · CI/CD · Linux · Bash
+    testing — Gherkin (BDD) · MSW · Go tests
+    editor — Neovim · VS Code · pi
 
 (divider)
 
-(section)
-  Languages & Strengths
-  Languages:
-  [Portuguese — Native](badge) [English — Advanced R&L / Conversational](badge)
-  Strengths:
-  (list compact)
-    [Self-directed learner — picks up tools quickly by building real projects](text)
-    [Problem finder & solver — spots edge cases and failure modes others overlook](text)
-    [Detail-oriented — correctness, error handling, UX polish](text)
-    [Tool builder — creating developer tools and automation that simplify workflows](text)
+(section #projects)   # omitted while data/projects/ is empty
+  03 Projects
+  (meta) N projects · every repository linked
+  (card:featured)   # first project by order
+    (window bar) github.com/DaviMGDev/RouteHub · Featured
+    [RouteHub repository page](image assets/routehub_screenshot.webp)
+    RouteHub — bus transportation platform
+    React · FastAPI · PostgreSQL · Docker · JWT · Spec-Driven
+    Booking, check-in, PDF reports and notifications for students, staff, drivers and administrators. Built spec-first: every story and edge case written in specs/ before the code.
+    [Source](link:external https://github.com/DaviMGDev/RouteHub)
+  (card)   # pairs, in order
+    (window bar) github.com/DaviMGDev/my-agent
+    [my-agent repository page](image assets/myagent_screenshot.webp)
+    my-agent — LLM agent framework
+    Go · Tool-Calling · Streaming
+    A provider-agnostic Go framework for LLM agents: tool-calling loop, streaming over an iterator, and a mock LLM so the test suite runs without API keys.
+    [Source](link:external https://github.com/DaviMGDev/my-agent)
+  (card:wide)   # a leftover odd card, copy first
+    (window bar) davimgdev.github.io/denteclean · Live
+    denteclean — dental clinic landing page
+    HTML · CSS · Vanilla JS · Responsive
+    Single-page site for a fictional dental clinic, written in plain HTML, CSS and JS. No frameworks, no build step, responsive from phone to desktop.
+    [Live](link:external https://davimgdev.github.io/denteclean/) [Source](link:external https://github.com/DaviMGDev/denteclean)
 
 (divider)
 
-(section)
-  Say Hi
-  Open to freelance contracts, internships, and full-time opportunities — remote or hybrid. Most interested in AI/automation, developer tooling, and backend infrastructure.
-  [Email me](link:primary mailto:dev.davi.macedo.gomes@gmail.com) [GitHub](link https://github.com/DaviMGDev) [LinkedIn](link https://linkedin.com/in/dav1-maced0-g0mes-dev)
+(section #education)
+  04 Education
+  (grid: degree + facts)
+    B.Sc. Computer Engineering
+    UEFS — Bahia, Brasil · 2023–2029, in progress
+    IoT certificate
+    Programming marathon participant
 
 (divider)
 
-(section)
-  Currently
-  (quote)
-    "The best way to predict the future is to build it."
-  [Get in touch](button:primary)
+(section #skills)
+  05 Languages and strengths
+  (grid: two columns)
+    (column: spoken)
+      Portuguese — native
+      English — advanced reading and writing, conversational
+    (column: strengths)
+      Self-directed learner — picks up tools quickly by building real projects
+      Problem finder & solver — spots edge cases and failure modes others overlook
+      Detail-oriented — correctness, error handling, UX polish
+      Tool builder — creating developer tools and automation that simplify workflows
 
-# overlay, shown when a "Get in touch" control is activated
-(modal)
+(divider)
+
+(section #contact)
+  06 Contact
+  (grid: prose + channels)
+    Open to freelance contracts, internships and full-time roles — remote or hybrid. Most interested in AI and automation, developer tooling and backend infrastructure.
+    [Email — dev.davi.macedo.gomes@gmail.com](link mailto:dev.davi.macedo.gomes@gmail.com)
+    [GitHub — github.com/DaviMGDev](link:external https://github.com/DaviMGDev)
+    [LinkedIn — in/dav1-maced0-g0mes-dev](link:external https://linkedin.com/in/dav1-maced0-g0mes-dev)
+
+(divider)
+
+(section:closing)
+  (quote) “The best way to predict the future is to build it.”
+  — Davi Macêdo Gomes
+
+(footer)
+  DMG · Hand-written HTML, CSS and JavaScript. No frameworks.
+  © 2026 Davi Macêdo Gomes   # block cursor follows
+
+# overlay, opened by any “Get in touch” control
+(dialog)
   [Close dialog](button icon=x)
-  Get in Touch
-  [dev.davi.macedo.gomes@gmail.com](link mailto:dev.davi.macedo.gomes@gmail.com)
-  [github.com/DaviMGDev](link https://github.com/DaviMGDev)
-  [linkedin.com/in/dav1-maced0-g0mes-dev](link https://linkedin.com/in/dav1-maced0-g0mes-dev)
+  Get in touch
+  No form. Pick a channel.
+  [Email — dev.davi.macedo.gomes@gmail.com](link mailto:dev.davi.macedo.gomes@gmail.com)
+  [GitHub — github.com/DaviMGDev](link:external https://github.com/DaviMGDev)
+  [LinkedIn — in/dav1-maced0-g0mes-dev](link:external https://linkedin.com/in/dav1-maced0-g0mes-dev)
   [Close](button:ghost)

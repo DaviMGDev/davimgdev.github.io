@@ -1,237 +1,224 @@
 ---
 version: alpha
-name: Davi Pixel Avatar Design System
-description: A page-agnostic, monochromatic pixel art design system — dark-first, 4px pixel grid, hard offset shadows, no blur. Applies to any web project, page, or framework.
+name: Davi Pixel Terminal Design System
+description: A dark-first, ink-monochrome terminal design system — pixel bitmap display type, VT323 body, 4px grid, 0 radius, hairlines and hard offset shadows. One bright element per screen, everything else quiet.
 colors:
-  primary: "#E0E0E0"
-  primary-hover: "#C0C0C0"
-  secondary: "#888888"
-  text-muted: "#999999"
-  tertiary: "#707070"
-  neutral: "#3A3A3A"
-  surface: "#2A2A2A"
-  on-primary: "#1A1A1A"
-  on-surface: "#DCDCDC"
-  highlight: "#505050"
-  midtone: "#606060"
-  shadow: "#0A0A0A"
-  background: "#1A1A1A"
-  border: "#888888"
-  border-light: "#555555"
+  background: "#0B0C0E"
+  surface: "#111215"
+  surface-raised: "#191A1F"
+  line: "#2B2D33"
+  hairline: "rgba(237,237,240,0.11)"
+  text-primary: "#EDEDF0"
+  text-secondary: "#A4A6AD"
+  text-muted: "#7C7F87"
+  ink: "#EDEDF0"
+  on-ink: "#0B0C0E"
+  frame-shadow: "#232529"
+  backdrop: "rgba(4,5,6,0.72)"
+  scanline: "rgba(255,255,255,0.018)"
 typography:
-  display-pixel:
+  display:
     fontFamily: "Press Start 2P, monospace"
-    fontSize: 32px
+    fontSize: "clamp(25px, 3.1vw, 38px)"
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: 1.35
     letterSpacing: 0em
-  headline-pixel:
+    usage: "The name. One instance per page."
+  section:
     fontFamily: "Press Start 2P, monospace"
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 1.4
-  body-pixel:
-    fontFamily: "VT323, monospace"
-    fontSize: 18px
+    fontSize: 13px
     fontWeight: 400
     lineHeight: 1.5
-  label-pixel:
-    fontFamily: "VT323, monospace"
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.3
-  caption-pixel:
-    fontFamily: "Silkscreen, monospace"
+    letterSpacing: 0em
+    usage: "Section titles, sentence case."
+  dialog-title:
+    fontFamily: "Press Start 2P, monospace"
     fontSize: 12px
     fontWeight: 400
-    lineHeight: 1.2
-  code-pixel:
+    lineHeight: 1.6
+  body:
     fontFamily: "VT323, monospace"
-    fontSize: 18px
+    fontSize: 19px
     fontWeight: 400
     lineHeight: 1.5
-  icon-glyph:
-    description: "Glyphs on icon-only elements (modal close, link arrows) — not text roles"
-    fontSize: 20px
-  display-responsive:
-    description: "Responsive steps for the display role (media-query runs of --type-display)"
-    steps: [20px, 16px]
+    usage: "Paragraphs and lead copy."
+  card-title:
+    fontFamily: "VT323, monospace"
+    fontSize: 25px
+    fontWeight: 400
+    lineHeight: 1.15
+  small:
+    fontFamily: "VT323, monospace"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.35
+    usage: "Descriptions, list rows, link labels."
+  meta:
+    fontFamily: "VT323, monospace"
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.35
+    usage: "Section numbers, prompts, window bars, captions, footer."
 rounded:
   none: 0px
-  pixel: 0px
 spacing:
-  xs: 4px
-  sm: 8px
+  xxs: 4px
+  xs: 8px
+  sm: 12px
   md: 16px
-  lg: 24px
-  xl: 32px
-  2xl: 48px
-  3xl: 64px
+  lg: 20px
+  xl: 24px
+  2xl: 32px
+  3xl: 40px
+  4xl: 48px
+  5xl: 64px
+  6xl: 72px
   grid-unit: 4px
 components:
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.pixel}"
-    padding: "{spacing.md}"
-  card-featured:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.pixel}"
-    padding: "{spacing.md}"
-  card-subtitle:
-    textColor: "{colors.text-muted}"
-    typography: "{typography.body-pixel}"
+  nav:
+    height: 64px
+    backgroundColor: "{colors.background}"
+    borderBottom: "1px solid {colors.hairline}"
+    link:
+      textColor: "{colors.text-secondary}"
+      hover: "{colors.text-primary}"
+    icon-button:
+      size: 36px
+      border: "1px solid {colors.hairline}"
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    rounded: "{rounded.pixel}"
-    padding: 8px 16px
-  button-primary-hover:
-    backgroundColor: "{colors.primary-hover}"
+    height: 44px
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-ink}"
+    rounded: "{rounded.none}"
+    border: "2px solid {colors.ink}"
+    hover: "transparent background, {colors.text-primary} text"
+    press: "scale 0.985"
   button-ghost:
+    height: 44px
     backgroundColor: transparent
-    textColor: "{colors.primary}"
-    rounded: "{rounded.pixel}"
-    padding: 8px 16px
-  badge:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    rounded: "{rounded.pixel}"
-    padding: 2px 8px
-  link:
-    textColor: "{colors.primary}"
-    typography: "{typography.body-pixel}"
-  quote:
-    textColor: "{colors.primary}"
-    typography: "{typography.headline-pixel}"
+    textColor: "{colors.text-primary}"
+    border: "2px solid {colors.line}"
+    hover: "{colors.text-secondary} border, {colors.surface} background"
+  portrait-frame:
+    border: "2px solid {colors.text-secondary}"
+    rounded: "{rounded.none}"
+    shadow: "10px 10px 0 {colors.frame-shadow}"
+    caption: "1px top hairline, meta type"
+  stack-row:
+    padding: "10px 0"
+    columns: "132px key + fluid value"
+    borderBottom: "1px solid {colors.hairline}"
+  project-card:
+    backgroundColor: "{colors.surface}"
+    border: "2px solid {colors.line}"
+    borderHover: "{colors.text-muted}"
+    rounded: "{rounded.none}"
+    window-bar: "40px, 1px bottom hairline, {colors.surface-raised}"
+    bodyPadding: 24px
+    shot: "16/9, object-fit cover"
+  dialog:
+    backgroundColor: "{colors.surface}"
+    border: "2px solid {colors.text-secondary}"
+    rounded: "{rounded.none}"
+    width: "min(560px, 100vw - 32px)"
 ---
 
-# Davi Pixel Avatar Design System
+# Davi Pixel Terminal Design System
 
 ## Overview
 
-A retro-inspired, monochromatic pixel art design system. The visual language is defined by a strict 4px pixel grid, a limited grayscale palette, and **dark-first** presentation — near-black canvas with light gray text as the authored default, light theme as an explicit override. Depth comes from 2px borders, hard offset shadows, dithering patterns, and checkerboard/scanline textures; nothing is blurred, anti-aliased, or smoothed. The tone is nostalgic yet technical: a CRT terminal meets an 8-bit avatar portrait.
+A terminal at night, kept tidy. The page is monochrome ink on near-black, set in bitmap type, and every surface is a hard-edged rectangle: 0 radius, 1px hairlines, 2px frames, hard offset shadows with zero blur. Colour is not used as decoration — contrast is the accent. The richness lives in two or three moments per page (a dithered portrait, real product screenshots) while navigation, buttons, borders and labels stay quiet.
 
-This file describes the system's **essence**, not any particular page. It applies to a plain HTML document, a React app, a dashboard, a CLI tool's web UI — anything. The content decides its own structure; the system only provides the visual grammar.
+The tone is exact, dry and a little playful: a man page that respects you. No glow, no gradient, no blur, no pill.
 
 ## Colors
 
-A strictly monochromatic palette built from 15 grayscale values. The token values below are the canonical **dark theme**. Every color has a light-theme override (see Theming).
+One ink-tinted neutral ramp. Everything on the page — background, surfaces, lines, text — comes from it.
 
-- **Primary (#E0E0E0):** Light gray for text, headings, outlines, and interactive accents on dark surfaces. The anchor of the dark theme.
-- **Primary Hover (#C0C0C0):** Slightly dimmer gray for hover states of filled controls.
-- **Secondary (#888888):** Mid gray for borders and secondary structural lines.
-- **Text Muted (#999999):** Accessible gray for secondary text, labels, captions, and card subtitles. Passes WCAG AA (≥4.5:1) against both surface and background in both themes.
-- **Tertiary (#707070):** Darker mid gray for low-emphasis text on dark backgrounds.
-- **Neutral (#3A3A3A):** Mid-tone gray carried from the avatar palette; used within pixel artwork itself (dithered shading regions).
-- **Surface (#2A2A2A):** Elevated surfaces — cards, panels, controls — one step lighter than the canvas.
-- **On-Primary (#1A1A1A):** Near-black text/icons on primary-colored fills.
-- **On-Surface (#DCDCDC):** Primary text color on surface/background.
-- **Highlight (#505050):** Focus rings, accent sparkles, and the checkerboard texture color.
-- **Midtone (#606060):** The "under-shadow" side of hard offset shadows.
-- **Shadow (#0A0A0A):** Deepest gray, carried from the avatar palette for recessed areas of artwork.
-- **Background (#1A1A1A):** The page canvas — near-black that blends with dark browser chrome.
-- **Border (#888888):** Dividers and the default border tone.
-- **Border Light (#555555):** Reserved lighter border tone for subtle structural lines on dark surfaces.
+- **Background `#0B0C0E`** — the canvas. Dark is the authored default.
+- **Surface `#111215`** — cards, dialog, framed content.
+- **Raised `#191A1F`** — window bars and inline chrome inside a surface.
+- **Line `#2B2D33`** — the 2px structural border: cards, buttons, frames.
+- **Hairline** — text colour at 11% opacity, for row separators and interior edges. Never a lighter grey token.
+- **Text `#EDEDF0` / Secondary `#A4A6AD` / Muted `#7C7F87`** — three roles only. Primary for titles and values, secondary for paragraphs, muted for meta, section numbers, prompts and captions.
+- **Ink `#EDEDF0`** — the accent, used as a fill: the primary action, the active language, the focus ring. On ink, the text is `#0B0C0E`.
+- **Frame shadow `#232529`** — the hard offset shadow under framed objects.
 
-**Light variant:** primary `#0D0D0D`, primary-hover `#1A1A1A`, secondary `#404040`, text-muted `#555555`, tertiary `#808080`, neutral `#DCDCDC`, surface `#E8E8E8`, on-primary `#FFFFFF`, on-surface `#0D0D0D`, highlight `#C0C0C0`, midtone `#999999`, shadow `#262626`, background `#FCFCFC`, border `#404040`, border-light `#999999`. The light palette is the exact inverse of the dark one: text colors become dark ink, surfaces become warm off-whites.
+Light theme is a real second set, not an inversion: background `#F4F4F2`, surface `#FFFFFF`, raised `#ECEDEA`, line `#C6C8C4`, hairline `#131518` at 13%, text `#131518` / `#4E5259` / `#6F737A`, ink `#131518` on `#F7F7F5`.
+
+No hue gradients, no coloured shadows, no glows, no radial washes. The only texture is a 1px scanline every 4px at 1.8% opacity, fixed over the viewport.
 
 ## Theming
 
-Dark is the **authored default** — the dark palette holds even before any script or theme code runs. Three modes are supported:
+Three modes, cycled from the header and persisted:
 
-- **Dark (default):** The canonical palette.
-- **Light (explicit):** Every token overridden by the light variant, regardless of system preference.
-- **Auto:** Follows the operating system's `prefers-color-scheme`; falls back to dark when no preference exists.
+- **Dark (default)** — the ramp above, applied before any script runs.
+- **Light** — the light ramp.
+- **Auto** — follows `prefers-color-scheme`, resolved in CSS so there is no flash.
 
-The system only defines the palettes and the precedence — dark unless overridden. Wire the modes through whatever mechanism the host project uses (a `data-theme` attribute, a class, CSS variables, a framework theme provider). Textures tied to the theme (e.g. scanlines) should flip subtly per scheme.
+`data-theme` on `<html>` carries the mode; every colour is a custom property.
 
 ## Typography
 
-Pixel-perfect typography using bitmap-style fonts (Press Start 2P, VT323, Silkscreen). All type is monospaced and rendered at pixel boundaries, with font smoothing disabled and `image-rendering` kept crisp. Display, headline, and label levels render **uppercase**.
+Two families, both bitmap, both monospaced.
 
-- **Display Pixel:** Press Start 2P at 32px for names and big statements — maximum retro impact. Scale down on small screens (~20px compact, ~16px tiny).
-- **Headline Pixel:** Press Start 2P at 16px for section titles, card titles, and emphasis lines.
-- **Body Pixel:** VT323 at 18px for paragraphs, card text, list items, and links.
-- **Label Pixel:** VT323 at 14px for badges, buttons, and UI labels.
-- **Caption Pixel:** Silkscreen at 12px for navigation links, ribbons, and fine print.
-- **Code Pixel:** VT323 at 18px for technical metadata (tags, timestamps, subtitles).
+- **Press Start 2P** — display only: the name (one instance), section titles at 13px, the dialog title at 12px. Never for body, never for buttons, never in a paragraph.
+- **VT323** — everything else. 19px body, 25px card titles, 16px small, 15px meta.
+
+Rules: sentence case everywhere; no uppercase tracked labels; no letter-spacing except 0.02em on the `DMG` mark. No italics, no weights above 400 (the face has one). Hierarchy comes from size and colour. Digits are tabular (`font-variant-numeric: tabular-nums`), and font smoothing is off so the bitmaps stay crisp.
+
+One 4px block cursor ends the name and the footer: the only looping element on the page (1.05s, `steps(1)`).
 
 ## Layout
 
-A strict pixel-grid alignment system: every element snaps to the 4px base unit (`grid-unit`). Beyond that, layout is guidance, not prescription — pages decide their own structure within this grammar:
+- **Shell** — 1200px max, 32px gutters (24px under 900px, 20px under 560px).
+- **Navigation** — 64px, sticky, hairline bottom border. Wordmark `DMG` in Press Start 2P plus the name in VT323; the name and links collapse into a menu button under 900px.
+- **Hero** — `calc(100svh - 64px)`, asymmetric split (copy 1.08 / portrait 0.92) with a 64px gap, content centred. No dead band: if the content is shorter than the viewport it centres, it does not pool at the top.
+- **Sections** — hairline top border, 32px above the header, 72px below the content. Header row: numbered marker (`01`, CSS counters), title, optional right-aligned meta.
+- **Rows** — 10px vertical padding, one hairline between, one alignment column for keys and labels.
+- **Breakpoints** — 1080 (tighten gaps), 900 (stack hero and every two-column block, collapse nav), 560 (full-width buttons, single-column rows, compact meta).
 
-- **Containment:** Fluid, centered containers that cap out around 1200px with 24px gutters (16px on small screens).
-- **Rhythm:** Vertical spacing in multiples of the 4px unit; major sections separated by 48–80px blocks.
-- **Rows:** Related items spaced 16px apart, collapsing to stacked columns on narrow screens.
-- **Full-bleed:** Elements like dividers and textures may run edge-to-edge past the container — the canvas edge is fair game.
-- **Breakpoints:** One layout breakpoint around 768px (stacking, compact type) and one around 480px (tight rhythm) covers most cases; adapt to content.
+## Depth and shape
 
-## Elevation & Depth
-
-Depth is conveyed through **hard edges only** — 2px solid borders, hard offset shadows with zero blur, and tonal layering. No shadows with blur radius, no gradients, no filters.
-
-- **Borders:** 2px solid strokes define containment; interactive elements shift their border to `primary` on hover.
-- **Hard offset shadows:** Lift an element with a solid copy of its shape offset 4–6px in `primary`, plus a darker copy (`midtone`) offset the opposite way.
-- **Texture:** A checkerboard (4px cells in `highlight`, ~12% opacity) and 4px scanlines over the canvas give the CRT effect; keep it subtle.
-- **Dithering:** Checkerboard and stipple patterns blend foreground and background tones into midtones inside pixel artwork.
-- **Focus:** 2px `highlight` outline with 2px offset signals keyboard focus — the only "glow" in the system.
-
-## Shapes
-
-A strictly geometric, pixel-perfect shape language. All corners are 0px; curves are approximated through pixel stepping. `image-rendering: pixelated` keeps everything chunky.
-
-- **Pixel corners:** Every radius is 0px — buttons, cards, and badges are hard rectangles.
-- **Pixel art:** Icons and artwork are drawn from grid-aligned blocks; diagonals step visibly in pixels.
-- **Borders:** 2px solid strokes create bold definition on any surface.
-- **Sparkle accent:** A 4-pointed star (✶) in `highlight` with a 4-direction 1px outline, available as a decorative corner motif.
+- **0 radius everywhere.** No pills, no rounded corners, no exception for buttons or inputs.
+- **1px hairlines** for interior separation (table rows, list rows, window bar).
+- **2px frames** for anything that is an object: cards, buttons, the portrait, the dialog.
+- **Hard offset shadows** only on framed objects: `10px 10px 0` in the frame token — no blur, no spread.
+- **Focus** is a 2px outline offset 3px in the ink colour; it must be visible on both themes against any surface.
+- Motion never moves layout: transitions cover colour, background, border, opacity and transform only.
 
 ## Components
 
-Atomic style guidance — compose these freely into whatever pages you build.
+**Primary button** — 44px tall, ink fill, dark text, 2px ink border, 0 radius. Hover inverts to transparent fill with ink text; press scales to 0.985.
 
-**Button**
+**Ghost button** — 44px tall, transparent, 1px line border, primary text; hover lifts the border to secondary and fills with surface.
 
-- Label type (14px, uppercase), 8px/16px padding, 2px `primary` border, 0px radius. Fill and text **invert on `:active`** (a pixel-snap press, no animation). Variants:
-  - **Primary:** `primary` fill / `on-primary` text; hover swaps fill and border to `primary-hover`.
-  - **Ghost:** Transparent fill / `primary` text; hover inverts to solid `primary` fill.
-  - **Full:** `width: 100%` modifier for footers and full-width actions.
-- Focus shows a 2px `highlight` outline.
+**Icon button** — 36×36, 1px hairline, 16px stroke-1.5 icon in secondary; used for theme, menu and dialog close.
 
-**Badge**
+**Nav link** — VT323 17px in secondary, 1px transparent underline that appears in line colour on hover. The primary action is a text link with a 2px ink underline, never a second filled button.
 
-- Label type (14px, uppercase), `primary` fill with `on-primary` text, 2px `primary` border, 2px/8px padding, no radius. No hover state — badges are static tags.
+**Portrait frame** — 2px secondary border, hard offset shadow, `image-rendering: pixelated`, caption bar with a top hairline.
 
-**Link**
+**Stack readout** — two aligned columns per row (132px key, fluid value), lowercase keys in muted, values in primary, hairline between rows. Rendered from data; never a carousel.
 
-- Body type (18px) in `primary`, no underline; a transparent 2px bottom border fills `primary` on hover (`highlight` for external links). 2px `primary` outline on focus. Links may carry 16px stroke icons in `currentColor`.
+**Project card** — surface, 2px line border that lifts to muted on hover, window bar with the real URL in muted mono, 16:9 screenshot, 24px body with title, stack line, description and one text link. The first project is featured (image left, copy right); a leftover odd card goes wide (copy left, image right).
 
-**Card**
+**Dialog** — native `<dialog>`, 2px secondary border, surface fill, no radius, title in Press Start 2P 12px, channel rows separated by hairlines, ghost close button.
 
-- Surface fill, 2px `secondary` border (→ `primary` on hover), 16px padding, 0px radius. Structure: headline-type title, body-type subtitle in `text-muted` (set in code type), body-type description clamped to 2 lines, optional badge row, and an actions row.
-- **Featured variant:** Keeps a `primary` border at rest and carries a "★ FEATURED"-style ribbon (caption type, `primary` fill) at the top-right corner — for any content that deserves emphasis.
+## Motion
 
-**Quote**
+- One curve: `cubic-bezier(0.22, 1, 0.36, 1)`.
+- Hover and focus: 140–160ms. Entrance: 420ms, opacity and 8px rise, 60ms stagger, at most five items, once per page load. Press: 110ms.
+- No marquees, no parallax, no scroll-triggered reveals, no cursor trails. Content is visible without JavaScript.
+- `prefers-reduced-motion` removes entrances and smooth scrolling.
 
-- Headline type (16px, uppercase) in `primary` with a 4px `primary` left border and 24px left padding.
+## Do and Don't
 
-**List & text**
-
-- **Compact list:** Body-type items with a `▸` marker in `primary`; item text shifts to `primary` on hover.
-- **Text block/item:** Body type, max-width ~700px for comfortable line lengths; items shift to `primary` on hover.
-
-## Do's and Don'ts
-
-- Do snap all elements to the 4px grid — partial pixels break the aesthetic
-- Do use 2px solid borders and hard offset shadows (zero blur) for depth — never box-shadow blur, gradients, or filters
-- Do default to the dark palette and treat light as an explicit override
-- Do use dithering and checkerboard patterns instead of smooth transitions; keep page texture subtle (~12% opacity)
-- Do render display, headline, and label type uppercase
-- Do keep figure-ground contrast with 2px `primary`/`secondary` borders against `background`/`surface`
-- Do use the `highlight` 2px outline for keyboard focus
-- Don't use anti-aliasing, blur, or smooth gradients anywhere — keep `image-rendering: pixelated` on artwork
-- Don't introduce color — the power is in the monochromatic palette
-- Don't use fonts outside the pixel/bitmap family (Press Start 2P, VT323, Silkscreen) — modern sans-serif breaks the retro feel
-- Don't animate with easing or smooth transitions — presses are instant inversions, marquees are linear, blinks are step-end
-- Don't use rounded corners — every radius stays 0px
+- Do keep exactly one bright object per screen — the portrait or a real screenshot — and keep everything around it neutral.
+- Do use the hairline token for interior edges and the line token for object borders; never mix them.
+- Do keep the grid: 4px multiples for sizes and spacing, 2px only for nudges inside small controls.
+- Do let meta be quiet: numbers and paths in muted VT323, no badges, no ribbons, no pills.
+- Don't introduce colour, gradients, glows, blur, rounded corners or drop shadows with spread.
+- Don't render body copy in Press Start 2P or use it below 12px.
+- Don't hide content behind scroll animations or autoplay motion.
+- Don't invent claims: every number or credential on a page must trace to `PRODUCT.md` or `data/`.
