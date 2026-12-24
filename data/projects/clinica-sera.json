@@ -1,0 +1,28 @@
+{
+  "id": "clinica-sera",
+  "order": 6,
+  "featured": false,
+  "title": {
+    "en": "clinica-sera — Aesthetics Clinic Landing Page",
+    "pt": "clinica-sera — Landing Page de Clínica de Estética"
+  },
+  "subtitle": {
+    "en": "HTML5 · CSS3 · Vanilla JS · Responsive · GitHub Pages",
+    "pt": "HTML5 · CSS3 · Vanilla JS · Responsivo · GitHub Pages"
+  },
+  "description": {
+    "en": "Static landing page for Clínica Sèra — Estética Avançada. Lightweight pure HTML, CSS, and JavaScript implementation focused on clean visual presentation and responsive layout, deployed on GitHub Pages.",
+    "pt": "Landing page estática para a Clínica Sèra — Estética Avançada. Implementação leve em HTML, CSS e JavaScript puro, focada em apresentação visual limpa e layout responsivo, publicada no GitHub Pages."
+  },
+  "screenshots": [],
+  "badges": [
+    { "name": "HTML5" },
+    { "name": "CSS3" },
+    { "name": "Vanilla JS" },
+    { "name": "Responsive", "primary": true }
+  ],
+  "links": {
+    "github": "https://github.com/DaviMGDev/clinica-sera",
+    "demo": "https://davimgdev.github.io/clinica-sera/"
+  }
+}

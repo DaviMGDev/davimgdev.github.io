@@ -51,7 +51,7 @@
       "en": "Docker, Git, CI/CD, Linux, Bash",
       "pt": "Docker, Git, CI/CD, Linux, Bash"
     },
-    "items": ["Docker", "Git", "CI/CD, Linux, Bash"]
+    "items": ["Docker", "Git", "CI/CD", "Linux", "Bash"]
   },
   {
     "id": "test",

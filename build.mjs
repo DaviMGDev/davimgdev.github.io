@@ -123,8 +123,12 @@ function winBar(project, tag) {
 
 function shotImg(project) {
   const shot = project.screenshots?.[0] || {};
+  if (!shot.src) {
+    const stackSummary = (project.badges || []).slice(0, 3).map((b) => b.name).join(' · ');
+    return `<div class="project-shot project-shot--placeholder" aria-hidden="true"><span class="shot-prompt">$ <strong>${escapeHtml(project.id)}</strong></span><span class="shot-lang">${escapeHtml(stackSummary)}</span></div>`;
+  }
   const alt = escapeHtml(shot.alt || project.title.en);
-  const src = escapeHtml(shot.src || '');
+  const src = escapeHtml(shot.src);
   return `<img class="project-shot" src="${src}" alt="${alt}" width="${shot.width || 1200}" height="${shot.height || 675}" loading="lazy">`;
 }
 
@@ -340,9 +344,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     output = output.replace(/[ \t]*<!-- BUILD:NO-PROJECTS-CTA:END -->\n/g, '');
   } else {
     output = output.replace(
-      /[ \t]*<!-- BUILD:NO-PROJECTS-CTA:BEGIN -->\n[\s\S]*?<!-- BUILD:NO-PROJECTS-CTA:END -->\n/g,
+      /[ \t]*<!-- BUILD:NO-PROJECTS-CTA:BEGIN -->\r?\n[\s\S]*?<!-- BUILD:NO-PROJECTS-CTA:END -->\r?\n/g,
       ''
     );
+    output = output.replace(/[ \t]*<!-- BUILD:(PROJECTS|PROJECTS-NAV|PROJECTS-CTA):(BEGIN|END) -->\r?\n/g, '');
   }
 
   // Fail the build if the generated script does not parse (a missing comma

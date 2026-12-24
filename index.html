@@ -596,6 +596,31 @@
     background: #0b0c0e;
     border-bottom: 1px solid var(--hair);
   }
+  .project-shot--placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    background: var(--surface-2);
+    color: var(--text-3);
+    font-family: var(--mono);
+  }
+  .project-shot--placeholder .shot-prompt {
+    font-size: var(--t-card);
+    color: var(--text-2);
+  }
+  .project-shot--placeholder .shot-prompt strong {
+    font-family: var(--pixel);
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 400;
+    color: var(--text);
+  }
+  .project-shot--placeholder .shot-lang {
+    font-size: var(--t-meta);
+    color: var(--text-3);
+  }
 
   .project-body {
     display: flex;
@@ -974,6 +999,7 @@
 
     <nav class="nav-links" aria-label="Main">
       <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
+      <a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a>
       <a class="nav-link" href="#stack" data-i18n="nav.stack">Stack</a>
       <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -1005,6 +1031,7 @@
 <div class="menu" id="menu" hidden>
   <nav class="menu-list" aria-label="Mobile">
     <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#projects" data-i18n="nav.projects">Projects</a>
     <a href="#stack" data-i18n="nav.stack">Stack</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
@@ -1034,7 +1061,7 @@
           <button type="button" class="btn btn-primary" data-open-contact>
             <span data-i18n="hero.cta">Get in touch</span>
           </button>
-          <a class="btn btn-ghost" href="#stack" data-i18n="hero.ctaStack">See the stack</a>
+          <a class="btn btn-ghost" href="#projects" data-i18n="hero.cta2">Read the projects</a>
         </div>
         <p class="hero-meta">
           <span class="dot" aria-hidden="true"></span>
@@ -1130,6 +1157,159 @@
           <span class="stack-key" data-i18n="stack.editor">editor</span>
           <span class="stack-val" data-i18n="stack.editor_val">Neovim · VS Code · pi</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section class="section" id="projects">
+    <div class="shell">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true"></span>
+        <h2 class="sec-title" data-i18n="projects.title">Projects</h2>
+        <p class="sec-meta" data-i18n="projects.meta">4 projects · every repository linked</p>
+      </div>
+
+      <div class="projects">
+        <article class="project featured" aria-labelledby="p-docforge">
+            <div class="win-bar">
+              <span class="win-path">
+                <svg aria-hidden="true"><use href="#i-repo"/></svg>
+                github.com/DaviMGDev/docforge
+              </span>
+              <span class="win-tag" data-i18n="projects.featured">Featured</span>
+            </div>
+          <div class="featured-inner">
+            <div class="project-shot project-shot--placeholder" aria-hidden="true"><span class="shot-prompt">$ <strong>docforge</strong></span><span class="shot-lang">Python · PyMuPDF · LiteLLM</span></div>
+              <div class="project-body">
+                <h3 class="project-title" id="p-docforge">docforge<span class="sep"> — </span><span data-i18n="p.docforge.title">multimodal PDF Converter</span></h3>
+                <p class="project-stack">Python · PyMuPDF · LiteLLM · Markdown · Typst</p>
+                <p class="project-desc" data-i18n="p.docforge.desc">High-fidelity CLI utility and Python library converting complex PDFs into semantic Markdown (GFM), standalone HTML5 with KaTeX, native Typst, or structured DocumentAST JSON. Combines deterministic native extraction (PyMuPDF) with multimodal LLMs via LiteLLM to preserve layout, tables, and formulas.</p>
+                <div class="project-links">
+                <a class="project-link" href="https://github.com/DaviMGDev/docforge" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.source">Source</span>
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+                </div>
+              </div>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="p-unipm">
+            <div class="win-bar">
+              <span class="win-path">
+                <svg aria-hidden="true"><use href="#i-repo"/></svg>
+                github.com/DaviMGDev/unipm
+              </span>
+            </div>
+          <img class="project-shot" src="assets/unipm_screenshot.webp" alt="unipm project screenshot" width="800" height="500" loading="lazy">
+              <div class="project-body">
+                <h3 class="project-title" id="p-unipm">unipm<span class="sep"> — </span><span data-i18n="p.unipm.title">universal Package Manager</span></h3>
+                <p class="project-stack">Go · CLI · Distrobox</p>
+                <p class="project-desc" data-i18n="p.unipm.desc">Meta package manager unifying apt, npm, pip, flatpak, brew, pacman, and Distrobox under one CLI. Interactive source selection when packages exist in multiple ecosystems. Gherkin-based BDD test suite.</p>
+                <div class="project-links">
+                <a class="project-link" href="https://github.com/DaviMGDev/unipm" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.source">Source</span>
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+                </div>
+              </div>
+        </article>
+
+        <article class="project" aria-labelledby="p-9router-cli">
+            <div class="win-bar">
+              <span class="win-path">
+                <svg aria-hidden="true"><use href="#i-repo"/></svg>
+                github.com/DaviMGDev/9router-cli
+              </span>
+            </div>
+          <div class="project-shot project-shot--placeholder" aria-hidden="true"><span class="shot-prompt">$ <strong>9router-cli</strong></span><span class="shot-lang">Python · CLI · AI Gateway</span></div>
+              <div class="project-body">
+                <h3 class="project-title" id="p-9router-cli">9router-cli<span class="sep"> — </span><span data-i18n="p.9router-cli.title">aI Gateway CLI Client</span></h3>
+                <p class="project-stack">Python · CLI · AI Gateway · JSON</p>
+                <p class="project-desc" data-i18n="p.9router-cli.desc">Fast, scriptable Python CLI client for managing the local 9Router AI Gateway daemon, provider connections, model combos, and agent skills. Supports automatic local token auth and raw JSON output for scripting.</p>
+                <div class="project-links">
+                <a class="project-link" href="https://github.com/DaviMGDev/9router-cli" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.source">Source</span>
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+                </div>
+              </div>
+        </article>
+
+        <article class="project" aria-labelledby="p-desafio-ecompjr">
+            <div class="win-bar">
+              <span class="win-path">
+                <svg aria-hidden="true"><use href="#i-repo"/></svg>
+                github.com/DaviMGDev/desafio-ecompjr
+              </span>
+            </div>
+          <div class="project-shot project-shot--placeholder" aria-hidden="true"><span class="shot-prompt">$ <strong>desafio-ecompjr</strong></span><span class="shot-lang">FastAPI · PostgreSQL · SQLAlchemy</span></div>
+              <div class="project-body">
+                <h3 class="project-title" id="p-desafio-ecompjr">desafio-ecompjr<span class="sep"> — </span><span data-i18n="p.desafio-ecompjr.title">inventory REST API</span></h3>
+                <p class="project-stack">FastAPI · PostgreSQL · SQLAlchemy · Docker</p>
+                <p class="project-desc" data-i18n="p.desafio-ecompjr.desc">Inventory management REST API built with FastAPI and PostgreSQL for EcompJr/UEFS technical challenge. Handles suppliers, categories, products, and audited stock movements with Alembic migrations, ADRs, Gherkin specs, and pytest CI.</p>
+                <div class="project-links">
+                <a class="project-link" href="https://github.com/DaviMGDev/desafio-ecompjr" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.source">Source</span>
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+                </div>
+              </div>
+        </article>
+
+        <article class="project" aria-labelledby="p-denteclean">
+            <div class="win-bar">
+              <span class="win-path">
+                <svg aria-hidden="true"><use href="#i-repo"/></svg>
+                github.com/DaviMGDev/denteclean
+              </span>
+            </div>
+          <img class="project-shot" src="assets/denteclean_screenshot.webp" alt="denteclean project screenshot" width="800" height="500" loading="lazy">
+              <div class="project-body">
+                <h3 class="project-title" id="p-denteclean">denteclean<span class="sep"> — </span><span data-i18n="p.denteclean.title">dental Clinic Landing Page</span></h3>
+                <p class="project-stack">HTML5 · CSS3 · Vanilla JS · Responsive</p>
+                <p class="project-desc" data-i18n="p.denteclean.desc">Static single-page site for a fictional premium dental clinic. Zero frameworks, zero build steps — pure HTML/CSS/JS with full responsive design across desktop, tablet, and mobile. Deployed via GitHub Pages.</p>
+                <div class="project-links">
+                <a class="project-link" href="https://davimgdev.github.io/denteclean/" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.live">Live</span>
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+                <a class="project-link is-muted" href="https://github.com/DaviMGDev/denteclean" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.source">Source</span>
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+                </div>
+              </div>
+        </article>
+
+        <article class="project wide" aria-labelledby="p-clinica-sera">
+            <div class="win-bar">
+              <span class="win-path">
+                <svg aria-hidden="true"><use href="#i-repo"/></svg>
+                github.com/DaviMGDev/clinica-sera
+              </span>
+              <span class="win-tag" data-i18n="projects.live">Live</span>
+            </div>
+          <div class="wide-inner">
+              <div class="project-body">
+                <h3 class="project-title" id="p-clinica-sera">clinica-sera<span class="sep"> — </span><span data-i18n="p.clinica-sera.title">aesthetics Clinic Landing Page</span></h3>
+                <p class="project-stack">HTML5 · CSS3 · Vanilla JS · Responsive</p>
+                <p class="project-desc" data-i18n="p.clinica-sera.desc">Static landing page for Clínica Sèra — Estética Avançada. Lightweight pure HTML, CSS, and JavaScript implementation focused on clean visual presentation and responsive layout, deployed on GitHub Pages.</p>
+                <div class="project-links">
+                <a class="project-link" href="https://davimgdev.github.io/clinica-sera/" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.live">Live</span>
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+                <a class="project-link is-muted" href="https://github.com/DaviMGDev/clinica-sera" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.source">Source</span>
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+                </div>
+              </div>
+            <div class="project-shot project-shot--placeholder" aria-hidden="true"><span class="shot-prompt">$ <strong>clinica-sera</strong></span><span class="shot-lang">HTML5 · CSS3 · Vanilla JS</span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1358,6 +1538,19 @@
       'dlg.title': 'Get in touch',
       'dlg.hint': 'No form. Pick a channel.',
       'dlg.close': 'Close',
+      "projects.meta": "6 projects · every repository linked",
+      "p.docforge.title": "multimodal PDF Converter",
+      "p.docforge.desc": "High-fidelity CLI utility and Python library converting complex PDFs into semantic Markdown (GFM), standalone HTML5 with KaTeX, native Typst, or structured DocumentAST JSON. Combines deterministic native extraction (PyMuPDF) with multimodal LLMs via LiteLLM to preserve layout, tables, and formulas.",
+      "p.unipm.title": "universal Package Manager",
+      "p.unipm.desc": "Meta package manager unifying apt, npm, pip, flatpak, brew, pacman, and Distrobox under one CLI. Interactive source selection when packages exist in multiple ecosystems. Gherkin-based BDD test suite.",
+      "p.9router-cli.title": "aI Gateway CLI Client",
+      "p.9router-cli.desc": "Fast, scriptable Python CLI client for managing the local 9Router AI Gateway daemon, provider connections, model combos, and agent skills. Supports automatic local token auth and raw JSON output for scripting.",
+      "p.desafio-ecompjr.title": "inventory REST API",
+      "p.desafio-ecompjr.desc": "Inventory management REST API built with FastAPI and PostgreSQL for EcompJr/UEFS technical challenge. Handles suppliers, categories, products, and audited stock movements with Alembic migrations, ADRs, Gherkin specs, and pytest CI.",
+      "p.denteclean.title": "dental Clinic Landing Page",
+      "p.denteclean.desc": "Static single-page site for a fictional premium dental clinic. Zero frameworks, zero build steps — pure HTML/CSS/JS with full responsive design across desktop, tablet, and mobile. Deployed via GitHub Pages.",
+      "p.clinica-sera.title": "aesthetics Clinic Landing Page",
+      "p.clinica-sera.desc": "Static landing page for Clínica Sèra — Estética Avançada. Lightweight pure HTML, CSS, and JavaScript implementation focused on clean visual presentation and responsive layout, deployed on GitHub Pages.",
       "stack.meta": "8 categories",
       "stack.lang": "languages",
       "stack.lang_val": "Python · Go · JS/TS · HTML · CSS · Shell",
@@ -1446,6 +1639,19 @@
       'dlg.title': 'Falar comigo',
       'dlg.hint': 'Sem formulário. Escolha um canal.',
       'dlg.close': 'Fechar',
+      "projects.meta": "6 projetos · todos com repositório",
+      "p.docforge.title": "conversor Multimodal de PDF",
+      "p.docforge.desc": "Utilitário CLI e biblioteca Python de alta fidelidade que converte PDFs complexos em Markdown semântico (GFM), HTML5 standalone com KaTeX, Typst nativo ou DocumentAST JSON. Combina extração nativa determinística (PyMuPDF) com LLMs multimodais via LiteLLM para preservar layout, tabelas e fórmulas.",
+      "p.unipm.title": "gerenciador de Pacotes Universal",
+      "p.unipm.desc": "Meta gerenciador de pacotes unificando apt, npm, pip, flatpak, brew, pacman e Distrobox em uma única CLI. Seleção interativa de fonte quando pacotes existem em múltiplos ecossistemas. Suíte de testes BDD baseada em Gherkin.",
+      "p.9router-cli.title": "cliente CLI para AI Gateway",
+      "p.9router-cli.desc": "Cliente CLI rápido e scriptável em Python para gerenciar o daemon local 9Router AI Gateway, conexões de provedores, combos de modelos e skills de agentes. Suporta autenticação local automática e saída JSON para scripts.",
+      "p.desafio-ecompjr.title": "aPI REST de Estoque",
+      "p.desafio-ecompjr.desc": "API REST de gerenciamento de estoque construída com FastAPI e PostgreSQL para o desafio técnico da EcompJr/UEFS. Gerencia fornecedores, categorias, produtos e auditoria de movimentações com migrations Alembic, ADRs, specs Gherkin e CI com pytest.",
+      "p.denteclean.title": "landing Page de Clínica Odontológica",
+      "p.denteclean.desc": "Site estático de página única para uma clínica odontológica premium fictícia. Zero frameworks, zero etapas de build — HTML/CSS/JS puro com design responsivo completo para desktop, tablet e mobile. Publicado via GitHub Pages.",
+      "p.clinica-sera.title": "landing Page de Clínica de Estética",
+      "p.clinica-sera.desc": "Landing page estática para a Clínica Sèra — Estética Avançada. Implementação leve em HTML, CSS e JavaScript puro, focada em apresentação visual limpa e layout responsivo, publicada no GitHub Pages.",
       "stack.meta": "8 categorias",
       "stack.lang": "linguagens",
       "stack.lang_val": "Python · Go · JS/TS · HTML · CSS · Shell",

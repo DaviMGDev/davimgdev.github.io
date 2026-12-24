@@ -1,0 +1,28 @@
+{
+  "id": "9router-cli",
+  "order": 3,
+  "featured": false,
+  "title": {
+    "en": "9router-cli — AI Gateway CLI Client",
+    "pt": "9router-cli — Cliente CLI para AI Gateway"
+  },
+  "subtitle": {
+    "en": "Python · CLI · AI Gateway · Automation",
+    "pt": "Python · CLI · AI Gateway · Automação"
+  },
+  "description": {
+    "en": "Fast, scriptable Python CLI client for managing the local 9Router AI Gateway daemon, provider connections, model combos, and agent skills. Supports automatic local token auth and raw JSON output for scripting.",
+    "pt": "Cliente CLI rápido e scriptável em Python para gerenciar o daemon local 9Router AI Gateway, conexões de provedores, combos de modelos e skills de agentes. Suporta autenticação local automática e saída JSON para scripts."
+  },
+  "screenshots": [],
+  "badges": [
+    { "name": "Python" },
+    { "name": "CLI" },
+    { "name": "AI Gateway" },
+    { "name": "JSON" }
+  ],
+  "links": {
+    "github": "https://github.com/DaviMGDev/9router-cli",
+    "demo": null
+  }
+}

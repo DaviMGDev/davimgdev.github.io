@@ -37,32 +37,13 @@ automate the tedious.
 
 ## 🚀 Projects
 
-### [RouteHub](https://github.com/DaviMGDev/RouteHub) — Bus Transportation Platform
-> *Full-Stack · React · FastAPI · PostgreSQL · Docker · JWT · Spec-Driven*
+### [docforge](https://github.com/DaviMGDev/docforge) — Multimodal PDF Converter *(Featured)*
+> *Python · PyMuPDF · Multimodal LLMs · Markdown · Typst · CLI*
 
-Digital platform for managing, scheduling, and monitoring institutional bus transportation.
-Supports user registration & auth, trip scheduling & booking, operational check-in, PDF reports,
-and in-app/email notifications — serving students, staff, drivers, and administrators.
-
-- **Frontend:** React 18 + Vite, MSW for browser-based development without backend
-- **Backend:** FastAPI, SQLAlchemy ORM, Alembic migrations, JWT auth, rate limiting
-- **Architecture:** Spec-driven (`specs/` defines every user story, API endpoint, and edge case)
-- **Stack:** HTML, JavaScript, CSS, Python, Gherkin, Docker
-
----
-
-### [my-agent](https://github.com/DaviMGDev/my-agent) — LLM Agent Framework
-> *Go · LLM · Tool-Calling · Streaming · Mock Implementation*
-
-A Go-based LLM agent framework defining a minimal provider-agnostic interface with chat
-completion, tool-calling agent loop, and built-in mock implementation for testing without
-API keys.
-
-- Generic `LLM` interface: `Chat`, `Complete`, `StreamChat`
-- Tool-calling agent that orchestrates multi-step interactions
-- `MockLLM` echoes user input — great for prototyping and TDD
-- Streaming support via iterator pattern (`ChatStream`)
-- CI pipeline with GitHub Actions
+High-fidelity CLI utility and Python library that converts complex PDF documents into semantic
+CommonMark / GFM Markdown, standalone HTML5 with KaTeX, native Typst, or structured
+DocumentAST JSON. Combines deterministic native PDF extraction (PyMuPDF) with multimodal LLMs
+(via LiteLLM) to preserve layout, tables, and formulas.
 
 ---
 
@@ -79,6 +60,24 @@ without memorizing per-tool flags.
 
 ---
 
+### [9router-cli](https://github.com/DaviMGDev/9router-cli) — AI Gateway CLI Client
+> *Python · CLI · AI Gateway · Automation*
+
+Fast, scriptable Python CLI client for managing the local 9Router AI Gateway daemon, provider
+connections, model combos, and agent skills. Supports automatic local token authentication and
+raw JSON output for scripting.
+
+---
+
+### [desafio-ecompjr](https://github.com/DaviMGDev/desafio-ecompjr) — Inventory REST API
+> *Python · FastAPI · PostgreSQL · SQLAlchemy · Docker · BDD*
+
+Inventory management REST API built with FastAPI and PostgreSQL for the EcompJr/UEFS technical
+challenge. Handles suppliers, categories, products, and audited stock movements with Alembic
+migrations, ADRs, Gherkin specs, and pytest CI.
+
+---
+
 ### [denteclean](https://github.com/DaviMGDev/denteclean) — Dental Clinic Landing Page
 > 🔗 [Live Demo](https://davimgdev.github.io/denteclean/) · *HTML5 · CSS3 · Vanilla JS · Responsive · No Frameworks*
 
@@ -89,6 +88,15 @@ desktop, tablet, and mobile.
 - Content in Brazilian Portuguese
 - Deployed via GitHub Pages
 - MIT licensed
+
+---
+
+### [clinica-sera](https://github.com/DaviMGDev/clinica-sera) — Aesthetics Clinic Landing Page
+> 🔗 [Live Demo](https://davimgdev.github.io/clinica-sera/) · *HTML5 · CSS3 · Vanilla JS · Responsive · GitHub Pages*
+
+Static landing page for Clínica Sèra — Estética Avançada. Lightweight pure HTML, CSS, and
+JavaScript implementation focused on clean visual presentation and responsive layout, deployed
+on GitHub Pages.
 
 ---
 
