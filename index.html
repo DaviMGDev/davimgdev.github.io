@@ -596,30 +596,9 @@
     background: #0b0c0e;
     border-bottom: 1px solid var(--hair);
   }
-  .project-shot--placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 24px;
-    background: var(--surface-2);
-    color: var(--text-3);
-    font-family: var(--mono);
-  }
-  .project-shot--placeholder .shot-prompt {
-    font-size: var(--t-card);
-    color: var(--text-2);
-  }
-  .project-shot--placeholder .shot-prompt strong {
-    font-family: var(--pixel);
-    font-size: clamp(16px, 2vw, 22px);
-    font-weight: 400;
-    color: var(--text);
-  }
-  .project-shot--placeholder .shot-lang {
-    font-size: var(--t-meta);
-    color: var(--text-3);
+  .featured-inner.no-shot,
+  .wide-inner.no-shot {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .project-body {
@@ -1179,9 +1158,8 @@
               </span>
               <span class="win-tag" data-i18n="projects.featured">Featured</span>
             </div>
-          <div class="featured-inner">
-            <img class="project-shot" src="assets/docforge_screenshot.png" alt="docforge GitHub repository screenshot" width="1280" height="720" loading="lazy">
-              <div class="project-body">
+          <div class="featured-inner no-shot">
+                          <div class="project-body">
                 <h3 class="project-title" id="p-docforge">docforge<span class="sep"> — </span><span data-i18n="p.docforge.title">multimodal PDF Converter</span></h3>
                 <p class="project-stack">Python · PyMuPDF · LiteLLM · Markdown · Typst</p>
                 <p class="project-desc" data-i18n="p.docforge.desc">High-fidelity CLI utility and Python library converting complex PDFs into semantic Markdown (GFM), standalone HTML5 with KaTeX, native Typst, or structured DocumentAST JSON. Combines deterministic native extraction (PyMuPDF) with multimodal LLMs via LiteLLM to preserve layout, tables, and formulas.</p>
@@ -1202,8 +1180,7 @@
                 github.com/DaviMGDev/unipm
               </span>
             </div>
-          <img class="project-shot" src="assets/unipm_screenshot.webp" alt="unipm project screenshot" width="800" height="500" loading="lazy">
-              <div class="project-body">
+                        <div class="project-body">
                 <h3 class="project-title" id="p-unipm">unipm<span class="sep"> — </span><span data-i18n="p.unipm.title">universal Package Manager</span></h3>
                 <p class="project-stack">Go · CLI · Distrobox</p>
                 <p class="project-desc" data-i18n="p.unipm.desc">Meta package manager unifying apt, npm, pip, flatpak, brew, pacman, and Distrobox under one CLI. Interactive source selection when packages exist in multiple ecosystems. Gherkin-based BDD test suite.</p>
@@ -1223,8 +1200,7 @@
                 github.com/DaviMGDev/9router-cli
               </span>
             </div>
-          <img class="project-shot" src="assets/9router_cli_screenshot.png" alt="9router-cli GitHub repository screenshot" width="1280" height="720" loading="lazy">
-              <div class="project-body">
+                        <div class="project-body">
                 <h3 class="project-title" id="p-9router-cli">9router-cli<span class="sep"> — </span><span data-i18n="p.9router-cli.title">aI Gateway CLI Client</span></h3>
                 <p class="project-stack">Python · CLI · AI Gateway · JSON</p>
                 <p class="project-desc" data-i18n="p.9router-cli.desc">Fast, scriptable Python CLI client for managing the local 9Router AI Gateway daemon, provider connections, model combos, and agent skills. Supports automatic local token auth and raw JSON output for scripting.</p>
@@ -1244,8 +1220,7 @@
                 github.com/DaviMGDev/desafio-ecompjr
               </span>
             </div>
-          <img class="project-shot" src="assets/desafio_ecompjr_screenshot.png" alt="desafio-ecompjr GitHub repository screenshot" width="1280" height="720" loading="lazy">
-              <div class="project-body">
+                        <div class="project-body">
                 <h3 class="project-title" id="p-desafio-ecompjr">desafio-ecompjr<span class="sep"> — </span><span data-i18n="p.desafio-ecompjr.title">inventory REST API</span></h3>
                 <p class="project-stack">FastAPI · PostgreSQL · SQLAlchemy · Docker</p>
                 <p class="project-desc" data-i18n="p.desafio-ecompjr.desc">Inventory management REST API built with FastAPI and PostgreSQL for EcompJr/UEFS technical challenge. Handles suppliers, categories, products, and audited stock movements with Alembic migrations, ADRs, Gherkin specs, and pytest CI.</p>
@@ -1265,7 +1240,7 @@
                 github.com/DaviMGDev/denteclean
               </span>
             </div>
-          <img class="project-shot" src="assets/denteclean_screenshot.webp" alt="denteclean project screenshot" width="800" height="500" loading="lazy">
+          <img class="project-shot" src="assets/denteclean_screenshot.png" alt="denteclean landing page screenshot" width="1280" height="720" loading="lazy">
               <div class="project-body">
                 <h3 class="project-title" id="p-denteclean">denteclean<span class="sep"> — </span><span data-i18n="p.denteclean.title">dental Clinic Landing Page</span></h3>
                 <p class="project-stack">HTML5 · CSS3 · Vanilla JS · Responsive</p>

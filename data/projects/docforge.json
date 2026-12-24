@@ -14,14 +14,7 @@
     "en": "High-fidelity CLI utility and Python library converting complex PDFs into semantic Markdown (GFM), standalone HTML5 with KaTeX, native Typst, or structured DocumentAST JSON. Combines deterministic native extraction (PyMuPDF) with multimodal LLMs via LiteLLM to preserve layout, tables, and formulas.",
     "pt": "Utilitário CLI e biblioteca Python de alta fidelidade que converte PDFs complexos em Markdown semântico (GFM), HTML5 standalone com KaTeX, Typst nativo ou DocumentAST JSON. Combina extração nativa determinística (PyMuPDF) com LLMs multimodais via LiteLLM para preservar layout, tabelas e fórmulas."
   },
-  "screenshots": [
-    {
-      "src": "assets/docforge_screenshot.png",
-      "alt": "docforge GitHub repository screenshot",
-      "width": 1280,
-      "height": 720
-    }
-  ],
+  "screenshots": [],
   "badges": [
     { "name": "Python" },
     { "name": "PyMuPDF" },

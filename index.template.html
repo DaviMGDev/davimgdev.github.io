@@ -596,30 +596,9 @@
     background: #0b0c0e;
     border-bottom: 1px solid var(--hair);
   }
-  .project-shot--placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 24px;
-    background: var(--surface-2);
-    color: var(--text-3);
-    font-family: var(--mono);
-  }
-  .project-shot--placeholder .shot-prompt {
-    font-size: var(--t-card);
-    color: var(--text-2);
-  }
-  .project-shot--placeholder .shot-prompt strong {
-    font-family: var(--pixel);
-    font-size: clamp(16px, 2vw, 22px);
-    font-weight: 400;
-    color: var(--text);
-  }
-  .project-shot--placeholder .shot-lang {
-    font-size: var(--t-meta);
-    color: var(--text-3);
+  .featured-inner.no-shot,
+  .wide-inner.no-shot {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .project-body {

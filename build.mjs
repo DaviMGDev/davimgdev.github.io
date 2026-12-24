@@ -121,41 +121,44 @@ function winBar(project, tag) {
             </div>`;
 }
 
+function hasShot(project) {
+  return Boolean(project.screenshots?.[0]?.src);
+}
+
 function shotImg(project) {
   const shot = project.screenshots?.[0] || {};
-  if (!shot.src) {
-    const stackSummary = (project.badges || []).slice(0, 3).map((b) => b.name).join(' · ');
-    return `<div class="project-shot project-shot--placeholder" aria-hidden="true"><span class="shot-prompt">$ <strong>${escapeHtml(project.id)}</strong></span><span class="shot-lang">${escapeHtml(stackSummary)}</span></div>`;
-  }
+  if (!shot.src) return '';
   const alt = escapeHtml(shot.alt || project.title.en);
   const src = escapeHtml(shot.src);
   return `<img class="project-shot" src="${src}" alt="${alt}" width="${shot.width || 1200}" height="${shot.height || 675}" loading="lazy">`;
 }
 
 function featuredHtml(project) {
+  const innerClass = hasShot(project) ? 'featured-inner' : 'featured-inner no-shot';
+  const img = shotImg(project);
   return `        <article class="project featured" aria-labelledby="p-${project.id}">
 ${winBar(project, 'featured')}
-          <div class="featured-inner">
-            ${shotImg(project)}
-${bodyHtml(project)}
+          <div class="${innerClass}">
+            ${img ? `${img}\n` : ''}${bodyHtml(project)}
           </div>
         </article>`;
 }
 
 function cardHtml(project) {
+  const img = shotImg(project);
   return `        <article class="project" aria-labelledby="p-${project.id}">
 ${winBar(project, '')}
-          ${shotImg(project)}
-${bodyHtml(project)}
+          ${img ? `${img}\n` : ''}${bodyHtml(project)}
         </article>`;
 }
 
 function wideHtml(project) {
+  const innerClass = hasShot(project) ? 'wide-inner' : 'wide-inner no-shot';
+  const img = shotImg(project);
   return `        <article class="project wide" aria-labelledby="p-${project.id}">
 ${winBar(project, project.links?.demo ? 'live' : '')}
-          <div class="wide-inner">
-${bodyHtml(project)}
-            ${shotImg(project)}
+          <div class="${innerClass}">
+${bodyHtml(project)}${img ? `\n            ${img}` : ''}
           </div>
         </article>`;
 }

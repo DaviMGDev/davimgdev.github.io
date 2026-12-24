@@ -16,10 +16,10 @@
   },
   "screenshots": [
     {
-      "src": "assets/denteclean_screenshot.webp",
-      "alt": "denteclean project screenshot",
-      "width": 800,
-      "height": 500
+      "src": "assets/denteclean_screenshot.png",
+      "alt": "denteclean landing page screenshot",
+      "width": 1280,
+      "height": 720
     }
   ],
   "badges": [
