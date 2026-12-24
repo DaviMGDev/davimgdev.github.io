@@ -110,6 +110,10 @@ ${linksHtml(project)}
 }
 
 function winBar(project, tag) {
+  const canEmbed = Boolean(project.embed && project.links?.demo && project.screenshots?.[0]?.src);
+  const toggleHtml = canEmbed
+    ? `\n              <button type="button" class="win-toggle" data-embed-toggle aria-pressed="true" title="Toggle live embed / screenshot">live</button>`
+    : '';
   const tagHtml = tag
     ? `\n              <span class="win-tag" data-i18n="projects.${tag}">${tag === 'live' ? 'Live' : 'Featured'}</span>`
     : '';
@@ -117,20 +121,33 @@ function winBar(project, tag) {
               <span class="win-path">
                 <svg aria-hidden="true"><use href="#i-repo"/></svg>
                 ${escapeHtml(urlBar(project))}
-              </span>${tagHtml}
+              </span>${toggleHtml}${tagHtml}
             </div>`;
 }
 
 function hasShot(project) {
-  return Boolean(project.screenshots?.[0]?.src);
+  return Boolean(project.screenshots?.[0]?.src || (project.embed && project.links?.demo));
 }
 
 function shotImg(project) {
   const shot = project.screenshots?.[0] || {};
-  if (!shot.src) return '';
   const alt = escapeHtml(shot.alt || project.title.en);
-  const src = escapeHtml(shot.src);
-  return `<img class="project-shot" src="${src}" alt="${alt}" width="${shot.width || 1200}" height="${shot.height || 675}" loading="lazy">`;
+  const src = escapeHtml(shot.src || '');
+  const imgHtml = src
+    ? `<img class="project-shot" src="${src}" alt="${alt}" width="${shot.width || 1200}" height="${shot.height || 675}" loading="lazy">`
+    : '';
+
+  if (project.embed && project.links?.demo) {
+    const demo = escapeHtml(project.links.demo);
+    return `<div class="project-media" data-embed-wrap>
+              <div class="project-embed">
+                <iframe class="project-embed-frame" src="${demo}" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin" title="${alt}" tabindex="-1"></iframe>
+              </div>
+              ${imgHtml}
+            </div>`;
+  }
+
+  return imgHtml;
 }
 
 function featuredHtml(project) {

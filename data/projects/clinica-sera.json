@@ -31,5 +31,6 @@
   "links": {
     "github": "https://github.com/DaviMGDev/clinica-sera",
     "demo": "https://davimgdev.github.io/clinica-sera/"
-  }
+  },
+  "embed": true
 }

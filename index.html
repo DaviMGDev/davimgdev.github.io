@@ -581,11 +581,62 @@
     text-overflow: ellipsis;
   }
   .win-path svg { width: 16px; height: 16px; flex: none; }
+  .win-toggle {
+    margin-left: auto;
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text-2);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: border-color 140ms var(--ease), color 140ms var(--ease), background-color 140ms var(--ease);
+  }
+  .win-toggle:hover { border-color: var(--text-2); color: var(--text); }
+  .win-toggle[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .win-toggle + .win-tag { margin-left: 8px; }
   .win-tag {
     margin-left: auto;
     color: var(--text-2);
     white-space: nowrap;
   }
+
+  .project-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0b0c0e;
+    border-bottom: 1px solid var(--hair);
+  }
+  .project-media .project-shot {
+    display: none;
+    height: 100%;
+    border-bottom: 0;
+  }
+  .project-embed {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0b0c0e;
+  }
+  .project-embed-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 720px;
+    border: 0;
+    transform-origin: top left;
+    pointer-events: none;
+    background: #ffffff;
+  }
+  .project.is-static .project-embed { display: none; }
+  .project.is-static .project-media .project-shot { display: block; }
+  .featured-inner .project-media { border-bottom: 0; border-right: 1px solid var(--hair); height: 100%; }
+  .wide-inner .project-media { border-bottom: 0; border-left: 1px solid var(--hair); height: 100%; }
 
   .project-shot {
     width: 100%;
@@ -1239,8 +1290,14 @@
                 <svg aria-hidden="true"><use href="#i-repo"/></svg>
                 github.com/DaviMGDev/denteclean
               </span>
+              <button type="button" class="win-toggle" data-embed-toggle aria-pressed="true" title="Toggle live embed / screenshot">live</button>
             </div>
-          <img class="project-shot" src="assets/denteclean_screenshot.png" alt="denteclean landing page screenshot" width="1280" height="720" loading="lazy">
+          <div class="project-media" data-embed-wrap>
+              <div class="project-embed">
+                <iframe class="project-embed-frame" src="https://davimgdev.github.io/denteclean/" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin" title="denteclean landing page screenshot" tabindex="-1"></iframe>
+              </div>
+              <img class="project-shot" src="assets/denteclean_screenshot.png" alt="denteclean landing page screenshot" width="1280" height="720" loading="lazy">
+            </div>
               <div class="project-body">
                 <h3 class="project-title" id="p-denteclean">denteclean<span class="sep"> — </span><span data-i18n="p.denteclean.title">dental Clinic Landing Page</span></h3>
                 <p class="project-stack">HTML5 · CSS3 · Vanilla JS · Responsive</p>
@@ -1264,6 +1321,7 @@
                 <svg aria-hidden="true"><use href="#i-repo"/></svg>
                 github.com/DaviMGDev/clinica-sera
               </span>
+              <button type="button" class="win-toggle" data-embed-toggle aria-pressed="true" title="Toggle live embed / screenshot">live</button>
               <span class="win-tag" data-i18n="projects.live">Live</span>
             </div>
           <div class="wide-inner">
@@ -1282,7 +1340,12 @@
                 </a>
                 </div>
               </div>
-            <img class="project-shot" src="assets/clinica_sera_screenshot.png" alt="clinica-sera landing page screenshot" width="1280" height="720" loading="lazy">
+            <div class="project-media" data-embed-wrap>
+              <div class="project-embed">
+                <iframe class="project-embed-frame" src="https://davimgdev.github.io/clinica-sera/" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin" title="clinica-sera landing page screenshot" tabindex="-1"></iframe>
+              </div>
+              <img class="project-shot" src="assets/clinica_sera_screenshot.png" alt="clinica-sera landing page screenshot" width="1280" height="720" loading="lazy">
+            </div>
           </div>
         </article>
       </div>
@@ -1775,6 +1838,36 @@
 
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
+  });
+
+  /* ---------------------------------------------------------------
+     EMBED PREVIEWS (scaled 1280x720 iframes + live/shot toggle)
+     --------------------------------------------------------------- */
+  const scaleEmbeds = () => {
+    document.querySelectorAll('.project-embed').forEach((box) => {
+      const frame = box.querySelector('.project-embed-frame');
+      if (!frame || !box.clientWidth) return;
+      const scale = box.clientWidth / 1280;
+      frame.style.transform = `scale(${scale})`;
+    });
+  };
+  scaleEmbeds();
+  if (typeof ResizeObserver === 'function') {
+    const ro = new ResizeObserver(scaleEmbeds);
+    document.querySelectorAll('.project-embed').forEach((box) => ro.observe(box));
+  } else {
+    window.addEventListener('resize', scaleEmbeds);
+  }
+
+  document.querySelectorAll('[data-embed-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.project');
+      if (!card) return;
+      const isStatic = card.classList.toggle('is-static');
+      btn.setAttribute('aria-pressed', String(!isStatic));
+      btn.textContent = isStatic ? 'shot' : 'live';
+      if (!isStatic) requestAnimationFrame(scaleEmbeds);
+    });
   });
 
   /* ---------------------------------------------------------------
