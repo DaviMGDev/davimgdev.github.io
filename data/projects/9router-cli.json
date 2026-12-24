@@ -14,7 +14,14 @@
     "en": "Fast, scriptable Python CLI client for managing the local 9Router AI Gateway daemon, provider connections, model combos, and agent skills. Supports automatic local token auth and raw JSON output for scripting.",
     "pt": "Cliente CLI rápido e scriptável em Python para gerenciar o daemon local 9Router AI Gateway, conexões de provedores, combos de modelos e skills de agentes. Suporta autenticação local automática e saída JSON para scripts."
   },
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "assets/9router_cli_screenshot.png",
+      "alt": "9router-cli GitHub repository screenshot",
+      "width": 1280,
+      "height": 720
+    }
+  ],
   "badges": [
     { "name": "Python" },
     { "name": "CLI" },

@@ -14,7 +14,14 @@
     "en": "Static landing page for Clínica Sèra — Estética Avançada. Lightweight pure HTML, CSS, and JavaScript implementation focused on clean visual presentation and responsive layout, deployed on GitHub Pages.",
     "pt": "Landing page estática para a Clínica Sèra — Estética Avançada. Implementação leve em HTML, CSS e JavaScript puro, focada em apresentação visual limpa e layout responsivo, publicada no GitHub Pages."
   },
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "assets/clinica_sera_screenshot.png",
+      "alt": "clinica-sera landing page screenshot",
+      "width": 1280,
+      "height": 720
+    }
+  ],
   "badges": [
     { "name": "HTML5" },
     { "name": "CSS3" },

@@ -14,7 +14,14 @@
     "en": "Inventory management REST API built with FastAPI and PostgreSQL for EcompJr/UEFS technical challenge. Handles suppliers, categories, products, and audited stock movements with Alembic migrations, ADRs, Gherkin specs, and pytest CI.",
     "pt": "API REST de gerenciamento de estoque construída com FastAPI e PostgreSQL para o desafio técnico da EcompJr/UEFS. Gerencia fornecedores, categorias, produtos e auditoria de movimentações com migrations Alembic, ADRs, specs Gherkin e CI com pytest."
   },
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "assets/desafio_ecompjr_screenshot.png",
+      "alt": "desafio-ecompjr GitHub repository screenshot",
+      "width": 1280,
+      "height": 720
+    }
+  ],
   "badges": [
     { "name": "FastAPI" },
     { "name": "PostgreSQL" },
