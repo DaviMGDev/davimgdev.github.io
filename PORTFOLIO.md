@@ -69,11 +69,11 @@ raw JSON output for scripting.
 
 ---
 
-### [desafio-ecompjr](https://github.com/DaviMGDev/desafio-ecompjr) — Inventory REST API
+### [StockFlow API](https://github.com/DaviMGDev/stockflow-api) — Inventory REST API
 > *Python · FastAPI · PostgreSQL · SQLAlchemy · Docker · BDD*
 
-Inventory management REST API built with FastAPI and PostgreSQL for the EcompJr/UEFS technical
-challenge. Handles suppliers, categories, products, and audited stock movements with Alembic
+Inventory management REST API built with FastAPI and PostgreSQL. Handles suppliers, categories,
+products, and audited stock movements with pessimistic locking, JWT authentication, Alembic
 migrations, ADRs, Gherkin specs, and pytest CI.
 
 ---
